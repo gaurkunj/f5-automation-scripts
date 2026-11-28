@@ -1,0 +1,545 @@
+YouTube descriptions - one block per video. Replace gaurkunj before pasting.
+
+======================================================================
+VIDEO 01
+Title: F5 BIG-IP Automation #01 - WAF Policy Report | Python + iControl REST
+
+Every WAF policy, its mode and where it is used.
+In this video I run 01_waf_policy_report.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Mode and staging per policy: Blocking or transparent, staging on or off
+- Attached virtual servers: See which VIP uses which policy
+- Cleanup candidates: Policies with no virtual server are flagged
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/01_waf_policy_report.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 01_waf_policy_report.py
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #02 WAF Blocking Readiness
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 02
+Title: F5 BIG-IP Automation #02 - WAF Blocking Readiness | Python + iControl REST
+
+Is a transparent policy ready for blocking?
+In this video I run 02_blocking_readiness.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Would-be blocks per policy: How many logged requests would have been blocked
+- Distinct violations and top IPs: Is it one noisy client or real traffic?
+- Signatures still in staging: Staging must be finished before blocking
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/02_blocking_readiness.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 02_blocking_readiness.py --max 1000
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #03 Top WAF Requests
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 03
+Title: F5 BIG-IP Automation #03 - Top WAF Requests | Python + iControl REST
+
+Top attackers, URLs and violations from the WAF log.
+In this video I run 03_top_requests.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Top client IPs: Who sends the most blocked or alerted requests
+- Top URLs and violations: Where the attacks land and what they look like
+- Filter by policy or status: --policy, --status blocked, --top 20
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/03_top_requests.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 03_top_requests.py --top 5 --status blocked
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #04 Support ID Lookup
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 04
+Title: F5 BIG-IP Automation #04 - Support ID Lookup | Python + iControl REST
+
+A user is blocked: find out why in seconds.
+In this video I run 04_support_id_lookup.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Paste the support ID: From the block page the user sees
+- Request, violations, policy: Client IP, URL, method and what fired
+- Falls back to /var/log/asm: If the REST log has rolled over
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/04_support_id_lookup.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 04_support_id_lookup.py 1844674407370955161
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #05 Attack Signature Status
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 05
+Title: F5 BIG-IP Automation #05 - Attack Signature Status | Python + iControl REST
+
+Signature update and staging per policy.
+In this video I run 05_signature_status.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Installed signature update: Which ASU file is running now
+- Signatures in staging per policy: Staged signatures only log, they do not block
+- Staging on or off: Spot policies that skipped staging
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/05_signature_status.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 05_signature_status.py
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #06 Virtual Server Inventory
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 06
+Title: F5 BIG-IP Automation #06 - Virtual Server Inventory | Python + iControl REST
+
+Every VIP with pool, iRules, WAF, DoS and SSL.
+In this video I run 06_vip_inventory.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Destination, status, pool: Plus the pool members behind each VIP
+- iRules, WAF policy, DoS profile: See the security on every VIP
+- SSL profiles, logging, SNAT: Client and server side in one view
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/06_vip_inventory.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 06_vip_inventory.py --partition Common
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #07 Pool Member Status
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 07
+Title: F5 BIG-IP Automation #07 - Pool Member Status | Python + iControl REST
+
+Which servers are down, and why.
+In this video I run 07_pool_status.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Down, disabled or forced offline: Only the members that need attention
+- Monitor reason: Why the health monitor marked it down
+- Exit code 2 on problems: So the daily job posts only when needed
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/07_pool_status.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 07_pool_status.py
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #08 SSL Certificate Expiry
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 08
+Title: F5 BIG-IP Automation #08 - SSL Certificate Expiry | Python + iControl REST
+
+Days left, and which VIPs use each certificate.
+In this video I run 08_cert_expiry.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Days left per certificate: Expired, critical, warning or ok
+- Which profiles and VIPs use it: Know the impact before it expires
+- --days 30 for alerts: Only certificates close to expiry
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/08_cert_expiry.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 08_cert_expiry.py --days 30
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #09 Unused Objects
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 09
+Title: F5 BIG-IP Automation #09 - Unused Objects | Python + iControl REST
+
+Cleanup candidates nothing seems to reference.
+In this video I run 09_unused_objects.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Pools, iRules, data groups: Plus monitors, SSL profiles and nodes
+- Nothing references them: Cleanup candidates, not a delete list
+- Always verify before deleting: LTM policies, iApps and GTM can use them too
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/09_unused_objects.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 09_unused_objects.py
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #10 Live VIP Connections
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 10
+Title: F5 BIG-IP Automation #10 - Live VIP Connections | Python + iControl REST
+
+Who is connected to a VIP right now.
+In this video I run 10_vip_connections.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Live connection table: For one VIP address, optional port
+- Top clients: Who holds the most connections
+- Server side too: Which pool members get the traffic
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/10_vip_connections.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 10_vip_connections.py 10.10.20.11 --port 443 --top 5
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #11 Application DoS Report
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 11
+Title: F5 BIG-IP Automation #11 - Application DoS Report | Python + iControl REST
+
+DoS attacks and top client IPs.
+In this video I run 11_dos_report.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Attacks from the AVR log: Start and end time, profile and VIP
+- Top client IPs: From the DoS analytics report
+- --range now-1d / now-7d: Last day, last week, or any range
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/11_dos_report.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 11_dos_report.py --range now-1d --top 5
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #12 Security Profile Audit
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 12
+Title: F5 BIG-IP Automation #12 - Security Profile Audit | Python + iControl REST
+
+VIPs missing WAF, DoS, logging or SSL.
+In this video I run 12_profile_audit.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- No WAF or WAF transparent: Unprotected or log-only virtual servers
+- No DoS profile or no logging: No L7 DoS, no security event logs
+- HTTPS without client SSL: And VIPs with no HTTP profile
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/12_profile_audit.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 12_profile_audit.py --only-issues
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #13 Pre-change Snapshot
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 13
+Title: F5 BIG-IP Automation #13 - Pre-change Snapshot | Python + iControl REST
+
+UCS plus text copies before every change.
+In this video I run 13_pre_change_snapshot.py on an F5 BIG-IP and explain the output.
+It changes no config; it only saves files.
+
+What it does:
+- UCS backup: Optional passphrase to encrypt it
+- Text copies in a dated folder: Config, WAF policies, pool status, sync state
+- Compare after the change: diff the before and after folders
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/13_pre_change_snapshot.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 13_pre_change_snapshot.py --name before_asu_update
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #14 HA Pair Drift Check
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 14
+Title: F5 BIG-IP Automation #14 - HA Pair Drift Check | Python + iControl REST
+
+Compare LTM1 and LTM2 object by object.
+In this video I run 14_ha_diff.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Compares both units: VIPs, pools, members, iRules, data groups
+- WAF policies too: Mode and staging on each unit
+- Lists every difference: Exit code 2 when the units differ
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/14_ha_diff.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 14_ha_diff.py --peer 10.10.10.12
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #15 Daily Health Check
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 15
+Title: F5 BIG-IP Automation #15 - Daily Health Check | Python + iControl REST
+
+Ten checks in seconds, alert only on problems.
+In this video I run 15_daily_health.py on an F5 BIG-IP and explain the output.
+Read-only: it does not change any config.
+
+What it does:
+- Ten checks in one run: Version, HA, sync, disk, memory, UCS age
+- Traffic and security: VIPs and pools down, certs, WAF staging
+- Exit code 2 on warnings: Google Chat alert only when needed
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/15_daily_health.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python gchat_send.py --title "ltm-01 health" --issues-only -- python 15_daily_health.py
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #16 Pool Member Toggle
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 16
+Title: F5 BIG-IP Automation #16 - Pool Member Toggle | Python + iControl REST
+
+Drain a server from every pool for patching.
+In this video I run 16_pool_member_toggle.py on an F5 BIG-IP and explain the output.
+This script changes config, so I show the dry run first, then --apply.
+
+What it does:
+- Finds every pool with that server: No hunting through pools in the GUI
+- disable, offline or enable: Disable drains, offline forces it down
+- Dry run unless --apply: Nothing changes until you say so
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/16_pool_member_toggle.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 16_pool_member_toggle.py 10.10.30.21 disable --apply --save
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #17 WAF Mode Change
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 17
+Title: F5 BIG-IP Automation #17 - WAF Mode Change | Python + iControl REST
+
+Move policies between transparent and blocking.
+In this video I run 17_waf_mode_change.py on an F5 BIG-IP and explain the output.
+This script changes config, so I show the dry run first, then --apply.
+
+What it does:
+- One or many policies: --policies or a file with one name per line
+- Sets the mode and applies: No separate Apply Policy click
+- Easy rollback: Same command with --mode transparent
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/17_waf_mode_change.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 17_waf_mode_change.py --mode blocking --policies API-GW-WAF-Policy --apply
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #18 Block List Update
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 18
+Title: F5 BIG-IP Automation #18 - Block List Update | Python + iControl REST
+
+Add IPs to a data group or WAF IP exceptions.
+In this video I run 18_ip_list_add.py on an F5 BIG-IP and explain the output.
+This script changes config, so I show the dry run first, then --apply.
+
+What it does:
+- Data group or WAF IP exceptions: For a drop iRule, or Always block in the WAF
+- Many IPs at once: --ips or a file, one IP or CIDR per line
+- Safety checks: Private ranges refused, dry run unless --apply
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/18_ip_list_add.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 18_ip_list_add.py datagroup dg_blocklist --ips 198.51.100.23 203.0.113.45 --apply
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #19 Clone a DoS Profile
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 19
+Title: F5 BIG-IP Automation #19 - Clone a DoS Profile | Python + iControl REST
+
+One DoS profile per hostname, same settings.
+In this video I run 19_clone_dos_profile.py on an F5 BIG-IP and explain the output.
+This script changes config, so I show the dry run first, then --apply.
+
+What it does:
+- Copies every setting: TPS, behavioral, stress-based, whitelist, CAPTCHA
+- One profile per hostname: Named <hostname>_dos_profile
+- Verified before loading: Dry run runs 'load ... verify'
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/19_clone_dos_profile.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 19_clone_dos_profile.py --source auth_api_dos_profile --names-file hosts.txt --apply
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #20 Generate a qkview
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 20
+Title: F5 BIG-IP Automation #20 - Generate a qkview | Python + iControl REST
+
+The diagnostic file F5 support asks for.
+In this video I run 20_qkview.py on an F5 BIG-IP and explain the output.
+It changes no config; it only saves files.
+
+What it does:
+- Checks free space first: No full /var/tmp in the middle of the day
+- Low priority: Runs with nice and ionice
+- Name, size, MD5 and scp command: Ready for iHealth or a support case
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/20_qkview.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 20_qkview.py --case C1234567
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+Next video: #21 Header Rule on WAF URLs
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity
+
+======================================================================
+VIDEO 21
+Title: F5 BIG-IP Automation #21 - Header Rule on WAF URLs | Python + iControl REST
+
+Fix encrypted-body false positives on many URLs.
+In this video I run 21_url_header_rule.py on an F5 BIG-IP and explain the output.
+This script changes config, so I show the dry run first, then --apply.
+
+What it does:
+- The problem: Header enc-update: true, body encrypted, labelled JSON
+- The fix: Header rule first: apply content signatures, skip JSON
+- Many URLs, one command: Every URL under a prefix, then apply the policy
+
+Script: https://github.com/gaurkunj/f5-automation-scripts/blob/main/21_url_header_rule.py
+Full toolkit (21 scripts): https://github.com/gaurkunj/f5-automation-scripts
+
+Command shown:
+  python 21_url_header_rule.py --policy API-GW-WAF-Policy --prefix /api/v1/app/ --apply
+
+Note: the terminal output in this video is sample data with placeholder names and IPs.
+Test every script in a lab first. Use at your own risk.
+
+#F5 #BIGIP #WAF #NetworkAutomation #Python #NetworkSecurity

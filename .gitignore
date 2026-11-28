@@ -1,0 +1,12 @@
+# secrets
+f5tools.env
+*.env
+!*.env.example
+# output and diagnostics (may contain IPs, config, customer data)
+f5tools_out/
+*.csv
+*.ucs
+*.qkview
+snapshots/
+__pycache__/
+*.pyc
